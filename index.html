@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID x SIRIAI : Campaign Archive</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* 헤더: 그리드 위 오버레이 */
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 24px 40px 80px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    h1 span { color: #666; }
+
+    .header-sub {
+      font-size: 36px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.15;
+    }
+
+    /* 그리드: 세로 비율 유지하며 최대 크기 */
+    .grid {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-content: center;
+      gap: 4px;
+      background: #000;
+    }
+
+    .video-item {
+      position: relative;
+      background: #0a0a0a;
+      overflow: hidden;
+      cursor: pointer;
+      height: calc(50vh - 4px);
+      aspect-ratio: 9 / 16;
+      flex-shrink: 0;
+    }
+
+    .video-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .video-item:hover .overlay {
+      opacity: 1;
+    }
+
+    .play-btn {
+      width: 48px;
+      height: 48px;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-btn svg { margin-left: 4px; }
+
+    .video-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .video-title {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .video-num {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ID <span>x</span> SIRIAI</h1>
+    <span class="header-sub">Campaign Archive</span>
+  </header>
+
+  <main class="grid">
+
+    <div class="video-item" onclick="togglePlay(this)">
+      <video loop muted preload="auto" src="video/7.mp4"></video>
+      <div class="overlay">
+        <div class="play-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <span class="video-title">피부과 체험형</span>
+        <span class="video-num">01</span>
+      </div>
+    </div>
+
+    <div class="video-item" onclick="togglePlay(this)">
+      <video loop muted preload="auto" src="video/6.mp4"></video>
+      <div class="overlay">
+        <div class="play-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <span class="video-title">피부과 체험형</span>
+        <span class="video-num">02</span>
+      </div>
+    </div>
+
+    <div class="video-item" onclick="togglePlay(this)">
+      <video loop muted preload="auto" src="video/2.mp4"></video>
+      <div class="overlay">
+        <div class="play-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <span class="video-title">피부과 방문형</span>
+        <span class="video-num">03</span>
+      </div>
+    </div>
+
+    <div class="video-item" onclick="togglePlay(this)">
+      <video loop muted preload="auto" src="video/3.mp4"></video>
+      <div class="overlay">
+        <div class="play-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <span class="video-title">피부과 방문형</span>
+        <span class="video-num">04</span>
+      </div>
+    </div>
+
+    <div class="video-item" onclick="togglePlay(this)">
+      <video loop muted preload="auto" src="video/4.mp4"></video>
+      <div class="overlay">
+        <div class="play-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <span class="video-title">성형외과 방문형 (윤곽)</span>
+        <span class="video-num">05</span>
+      </div>
+    </div>
+
+    <div class="video-item" onclick="togglePlay(this)">
+      <video loop muted preload="auto" src="video/5.mp4"></video>
+      <div class="overlay">
+        <div class="play-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <span class="video-title">성형외과 방문형 (가슴)</span>
+        <span class="video-num">06</span>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.video-item video').forEach(v => v.play().catch(() => {}));
+    });
+
+    function togglePlay(item) {
+      const video = item.querySelector('video');
+      if (video.paused) {
+        video.play();
+        item.querySelector('.overlay').style.opacity = '0';
+      } else {
+        video.pause();
+        item.querySelector('.overlay').style.opacity = '1';
+      }
+    }
+  </script>
+
+</body>
+</html>
